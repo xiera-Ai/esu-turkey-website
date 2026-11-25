@@ -1,0 +1,1 @@
+try{var m=localStorage.getItem('mobt-mode');if(m)document.documentElement.dataset.mode=m;var l=localStorage.getItem('mobt-lang');if(l==='en'||l==='tr'){document.documentElement.lang=l;document.documentElement.dir='ltr'}}catch(e){}
