@@ -1,21 +1,4 @@
-/* ===== عبود: مساعد الاتحاد =====
-   بيرد من الأسئلة الشائعة الموجودة في الصفحة (#faqlist) بس، فمش هيقول معلومة مش مكتوبة.
-   كل الكلام بيتعرض بـ textContent (آمن، مفيش innerHTML لكلام المستخدم). */
-(function () {
-  const D = document;
-  const items = [...D.querySelectorAll('#faqlist details')].map(d => ({
-    el: d, q: d.querySelector('summary').textContent.trim(), a: d.querySelector('p').textContent.trim(), k: d.dataset.k || ''
-  }));
-  if (!items.length) return;
-
-  const L = D.documentElement.lang === 'en' || D.documentElement.lang === 'tr' ? D.documentElement.lang : 'ar';
-  const S = {
-    ar: { name: 'عبود', role: 'مساعد الاتحاد', open: 'اسأل عبود', close: 'إغلاق', hi: 'أهلًا! أنا عبود، مساعد الاتحاد. اسألني أو اختر سؤالًا:', ph: 'اكتب سؤالك…', send: 'إرسال', none: 'لم أجد إجابة دقيقة لسؤالك. جرّب كلمات أخرى، أو تواصل مع الاتحاد مباشرة.', contact: 'تواصل مع الاتحاد', more: 'اقرأ في الأسئلة الشائعة', note: 'إجاباتي من الأسئلة الشائعة للاتحاد.' },
-    en: { name: 'Abboud', role: 'Union assistant', open: 'Ask Abboud', close: 'Close', hi: 'Hi! I’m Abboud, the union’s assistant. Ask me, or pick a question:', ph: 'Type your question…', send: 'Send', none: 'I couldn’t find an exact answer. Try other words, or contact the union directly.', contact: 'Contact the union', more: 'Read in the FAQ', note: 'My answers come from the union’s FAQ.' },
-    tr: { name: 'Abbud', role: 'Birlik asistanı', open: 'Abbud’a sor', close: 'Kapat', hi: 'Merhaba! Ben Abbud, birliğin asistanıyım. Bana sor ya da bir soru seç:', ph: 'Sorunu yaz…', send: 'Gönder', none: 'Tam bir cevap bulamadım. Başka kelimeler dene ya da birlikle doğrudan iletişime geç.', contact: 'Birlikle iletişime geç', more: 'SSS’de oku', note: 'Cevaplarım birliğin SSS bölümünden.' }
-  }[L];
-
-  const robot = `<svg viewBox="0 0 64 64" aria-hidden="true" class="ab-bot">
+(function(){const o=document,f=[...o.querySelectorAll("#faqlist details")].map(e=>({el:e,q:e.querySelector("summary").textContent.trim(),a:e.querySelector("p").textContent.trim(),k:e.dataset.k||""}));if(!f.length)return;const E=o.documentElement.lang==="en"||o.documentElement.lang==="tr"?o.documentElement.lang:"ar",s={ar:{name:"عبود",role:"مساعد الاتحاد",open:"اسأل عبود",close:"إغلاق",hi:"أهلًا! أنا عبود، مساعد الاتحاد. اسألني أو اختر سؤالًا:",ph:"اكتب سؤالك…",send:"إرسال",none:"لم أجد إجابة دقيقة لسؤالك. جرّب كلمات أخرى، أو تواصل مع الاتحاد مباشرة.",contact:"تواصل مع الاتحاد",more:"اقرأ في الأسئلة الشائعة",note:"إجاباتي من الأسئلة الشائعة للاتحاد."},en:{name:"Abboud",role:"Union assistant",open:"Ask Abboud",close:"Close",hi:"Hi! I’m Abboud, the union’s assistant. Ask me, or pick a question:",ph:"Type your question…",send:"Send",none:"I couldn’t find an exact answer. Try other words, or contact the union directly.",contact:"Contact the union",more:"Read in the FAQ",note:"My answers come from the union’s FAQ."},tr:{name:"Abbud",role:"Birlik asistanı",open:"Abbud’a sor",close:"Kapat",hi:"Merhaba! Ben Abbud, birliğin asistanıyım. Bana sor ya da bir soru seç:",ph:"Sorunu yaz…",send:"Gönder",none:"Tam bir cevap bulamadım. Başka kelimeler dene ya da birlikle doğrudan iletişime geç.",contact:"Birlikle iletişime geç",more:"SSS’de oku",note:"Cevaplarım birliğin SSS bölümünden."}}[E],y=`<svg viewBox="0 0 64 64" aria-hidden="true" class="ab-bot">
     <line x1="32" y1="6" x2="32" y2="14" stroke="var(--ab-metal)" stroke-width="2.5" stroke-linecap="round"/>
     <circle class="ab-ant" cx="32" cy="6" r="3.6" fill="var(--flag-red)"/>
     <rect x="12" y="14" width="40" height="30" rx="13" fill="var(--ab-shell)"/>
@@ -26,109 +9,12 @@
     <rect x="20" y="45" width="24" height="15" rx="7" fill="var(--ab-shell)"/>
     <path d="M32 48.2l1.3 2.7 2.9.4-2.1 2 .5 2.9-2.6-1.4-2.6 1.4.5-2.9-2.1-2 2.9-.4z" fill="var(--gold)"/>
     <g class="ab-arm"><rect x="44" y="45" width="10" height="4.5" rx="2.2" fill="var(--ab-metal)" transform="rotate(-35 44 47)"/></g>
-  </svg>`;
-
-  const root = D.createElement('div');
-  root.className = 'ab';
-  root.innerHTML = `
-    <button class="ab-fab" type="button" aria-expanded="false" aria-controls="ab-panel">${robot}<span class="ab-tip"></span></button>
+  </svg>`,r=o.createElement("div");r.className="ab",r.innerHTML=`
+    <button class="ab-fab" type="button" aria-expanded="false" aria-controls="ab-panel">${y}<span class="ab-tip"></span></button>
     <section class="ab-panel" id="ab-panel" role="dialog" aria-modal="false" hidden>
-      <header class="ab-head">${robot}<div><b class="ab-n"></b><span class="ab-r"><span class="livedot"></span></span></div><button class="ab-x" type="button">×</button></header>
+      <header class="ab-head">${y}<div><b class="ab-n"></b><span class="ab-r"><span class="livedot"></span></span></div><button class="ab-x" type="button">×</button></header>
       <div class="ab-log" role="log" aria-live="polite"></div>
       <div class="ab-sug"></div>
       <form class="ab-form"><input class="ab-in" autocomplete="off" maxlength="200"><button class="ab-send" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
       <p class="ab-note"></p>
-    </section>`;
-  D.body.appendChild(root);
-
-  const $ = s => root.querySelector(s);
-  const fab = $('.ab-fab'), panel = $('.ab-panel'), log = $('.ab-log'), input = $('.ab-in'), sug = $('.ab-sug');
-  fab.setAttribute('aria-label', S.open); $('.ab-tip').textContent = S.open;
-  $('.ab-n').textContent = S.name; $('.ab-r').append(S.role);
-  $('.ab-x').setAttribute('aria-label', S.close); panel.setAttribute('aria-label', S.name);
-  input.placeholder = S.ph; input.setAttribute('aria-label', S.ph); $('.ab-send').setAttribute('aria-label', S.send);
-  $('.ab-note').textContent = S.note;
-
-  function say(text, who, extra) {
-    const m = D.createElement('div'); m.className = 'ab-m ab-' + who;
-    const p = D.createElement('p'); p.textContent = text; m.appendChild(p);
-    if (extra) m.appendChild(extra);
-    log.appendChild(m); log.scrollTop = log.scrollHeight;
-  }
-  function link(label, fn) {
-    const b = D.createElement('button'); b.type = 'button'; b.className = 'ab-link'; b.textContent = label;
-    b.addEventListener('click', fn); return b;
-  }
-  function goto(el) {
-    close();
-    if (el.tagName === 'DETAILS') el.open = true;
-    el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
-  }
-  function answer(it) {
-    say(it.q, 'q');
-    setTimeout(() => {
-      const wrap = D.createElement('div'); wrap.className = 'ab-acts';
-      wrap.appendChild(link(S.more, () => goto(it.el)));
-      say(it.a, 'a', wrap);
-    }, 350);
-  }
-
-  /* --- البحث في الأسئلة --- */
-  const norm = s => s.toLowerCase()
-    .replace(/[ً-ْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
-    .replace(/[ıİ]/g, 'i').replace(/[şŞ]/g, 's').replace(/[ğĞ]/g, 'g').replace(/[çÇ]/g, 'c').replace(/[öÖ]/g, 'o').replace(/[üÜ]/g, 'u')
-    .replace(/[^\p{L}\p{N}\s]/gu, ' ');
-  const STOP = new Set(['في', 'من', 'على', 'عن', 'الى', 'الي', 'ما', 'هل', 'كيف', 'ازاي', 'انا', 'the', 'a', 'an', 'is', 'how', 'do', 'i', 'to', 'can', 'my', 'what', 'bir', 'mi', 've', 'ne', 'nasil', 'ben']);
-  const toks = s => norm(s).split(/\s+/).filter(w => w.length > 1 && !STOP.has(w)).map(w => w.length > 4 && w.startsWith('ال') ? w.slice(2) : w);
-  const words = s => toks(s);
-  const hit = (ws, w) => ws.some(x => x.startsWith(w) || (x.length >= 3 && w.startsWith(x)));
-  const idx = items.map(it => ({ it, head: words(it.q + ' ' + it.k), body: words(it.a) }));
-  function find(q) {
-    const t = toks(q); let best = null, top = 0;
-    for (const x of idx) {
-      let s = 0;
-      for (const w of t) { if (hit(x.head, w)) s += 3; else if (hit(x.body, w)) s += 1; }
-      if (s > top) { top = s; best = x.it; }
-    }
-    return top >= 3 ? best : null;
-  }
-
-  let started = false;
-  function start() {
-    if (started) return; started = true;
-    say(S.hi, 'a');
-    items.slice(0, 4).forEach(it => sug.appendChild(link(it.q, () => answer(it))));
-  }
-  function open() {
-    start(); panel.hidden = false; fab.setAttribute('aria-expanded', 'true'); root.classList.add('is-open');
-    setTimeout(() => input.focus(), 50);
-  }
-  function close() { panel.hidden = true; fab.setAttribute('aria-expanded', 'false'); root.classList.remove('is-open'); }
-  fab.addEventListener('click', () => (panel.hidden ? open() : (close(), fab.focus())));
-  $('.ab-x').addEventListener('click', () => { close(); fab.focus(); });
-  D.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { close(); fab.focus(); } });
-
-  $('.ab-form').addEventListener('submit', e => {
-    e.preventDefault();
-    const q = input.value.trim(); if (!q) return;
-    input.value = '';
-    const hit = find(q);
-    say(q, 'q');
-    setTimeout(() => {
-      if (hit) {
-        const wrap = D.createElement('div'); wrap.className = 'ab-acts';
-        wrap.appendChild(link(S.more, () => goto(hit.el)));
-        say(hit.a, 'a', wrap);
-      } else {
-        const wrap = D.createElement('div'); wrap.className = 'ab-acts';
-        const c = D.getElementById('contact-us');
-        if (c) wrap.appendChild(link(S.contact, () => goto(c)));
-        say(S.none, 'a', wrap);
-      }
-    }, 350);
-  });
-
-  /* أول ما الصفحة تفتح: عبود يلوّح مرة */
-  setTimeout(() => root.classList.add('is-hello'), 2500);
-  setTimeout(() => root.classList.remove('is-hello'), 6000);
-})();
+    </section>`,o.body.appendChild(r);const l=e=>r.querySelector(e),c=l(".ab-fab"),b=l(".ab-panel"),g=l(".ab-log"),p=l(".ab-in"),S=l(".ab-sug");c.setAttribute("aria-label",s.open),l(".ab-tip").textContent=s.open,l(".ab-n").textContent=s.name,l(".ab-r").append(s.role),l(".ab-x").setAttribute("aria-label",s.close),b.setAttribute("aria-label",s.name),p.placeholder=s.ph,p.setAttribute("aria-label",s.ph),l(".ab-send").setAttribute("aria-label",s.send),l(".ab-note").textContent=s.note;function d(e,t,a){const n=o.createElement("div");n.className="ab-m ab-"+t;const i=o.createElement("p");i.textContent=e,n.appendChild(i),a&&n.appendChild(a),g.appendChild(n),g.scrollTop=g.scrollHeight}function u(e,t){const a=o.createElement("button");return a.type="button",a.className="ab-link",a.textContent=e,a.addEventListener("click",t),a}function v(e){h(),e.tagName==="DETAILS"&&(e.open=!0),e.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"})}function q(e){d(e.q,"q"),setTimeout(()=>{const t=o.createElement("div");t.className="ab-acts",t.appendChild(u(s.more,()=>v(e.el))),d(e.a,"a",t)},350)}const L=e=>e.toLowerCase().replace(/[ً-ْـ]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[ıİ]/g,"i").replace(/[şŞ]/g,"s").replace(/[ğĞ]/g,"g").replace(/[çÇ]/g,"c").replace(/[öÖ]/g,"o").replace(/[üÜ]/g,"u").replace(/[^\p{L}\p{N}\s]/gu," "),T=new Set(["في","من","على","عن","الى","الي","ما","هل","كيف","ازاي","انا","the","a","an","is","how","do","i","to","can","my","what","bir","mi","ve","ne","nasil","ben"]),x=e=>L(e).split(/\s+/).filter(t=>t.length>1&&!T.has(t)).map(t=>t.length>4&&t.startsWith("ال")?t.slice(2):t),k=e=>x(e),w=(e,t)=>e.some(a=>a.startsWith(t)||a.length>=3&&t.startsWith(a)),B=f.map(e=>({it:e,head:k(e.q+" "+e.k),body:k(e.a)}));function N(e){const t=x(e);let a=null,n=0;for(const i of B){let m=0;for(const A of t)w(i.head,A)?m+=3:w(i.body,A)&&(m+=1);m>n&&(n=m,a=i.it)}return n>=3?a:null}let C=!1;function M(){C||(C=!0,d(s.hi,"a"),f.slice(0,4).forEach(e=>S.appendChild(u(e.q,()=>q(e)))))}function I(){M(),b.hidden=!1,c.setAttribute("aria-expanded","true"),r.classList.add("is-open"),setTimeout(()=>p.focus(),50)}function h(){b.hidden=!0,c.setAttribute("aria-expanded","false"),r.classList.remove("is-open")}c.addEventListener("click",()=>b.hidden?I():(h(),c.focus())),l(".ab-x").addEventListener("click",()=>{h(),c.focus()}),o.addEventListener("keydown",e=>{e.key==="Escape"&&!b.hidden&&(h(),c.focus())}),l(".ab-form").addEventListener("submit",e=>{e.preventDefault();const t=p.value.trim();if(!t)return;p.value="";const a=N(t);d(t,"q"),setTimeout(()=>{if(a){const n=o.createElement("div");n.className="ab-acts",n.appendChild(u(s.more,()=>v(a.el))),d(a.a,"a",n)}else{const n=o.createElement("div");n.className="ab-acts";const i=o.getElementById("contact-us");i&&n.appendChild(u(s.contact,()=>v(i))),d(s.none,"a",n)}},350)}),setTimeout(()=>r.classList.add("is-hello"),2500),setTimeout(()=>r.classList.remove("is-hello"),6e3)})();

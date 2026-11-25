@@ -1,1 +1,1 @@
-try{const m=localStorage.getItem('mobt-mode');if(m)document.documentElement.dataset.mode=m}catch(e){}
+try{const t=localStorage.getItem("mobt-mode");t&&(document.documentElement.dataset.mode=t)}catch{}

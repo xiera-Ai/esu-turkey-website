@@ -1,10 +1,1 @@
-(function(){
-  var D=document,L=D.documentElement.lang;if(L!=='en'&&L!=='tr')L='ar';
-  D.querySelectorAll('.pv article').forEach(function(a){a.classList.toggle('on',a.dataset.l===L)});
-  D.querySelectorAll('.pv-lang button').forEach(function(b){
-    b.setAttribute('aria-pressed',b.dataset.l===L);
-    b.addEventListener('click',function(){try{localStorage.setItem('mobt-lang',b.dataset.l)}catch(e){}location.reload()});
-  });
-  var T={ar:['سياسة الخصوصية · اتحاد الطلاب المصريين في تركيا','الرئيسية'],en:['Privacy policy · Egyptian Students’ Union in Türkiye','Home'],tr:['Gizlilik politikası · Mısırlı Öğrenciler Birliği – Türkiye','Ana sayfa']}[L];
-  D.title=T[0];D.getElementById('back').textContent=T[1];
-})();
+(function(){var a=document,e=a.documentElement.lang;e!=="en"&&e!=="tr"&&(e="ar"),a.querySelectorAll(".pv article").forEach(function(t){t.classList.toggle("on",t.dataset.l===e)}),a.querySelectorAll(".pv-lang button").forEach(function(t){t.setAttribute("aria-pressed",t.dataset.l===e),t.addEventListener("click",function(){try{localStorage.setItem("mobt-lang",t.dataset.l)}catch{}location.reload()})});var n={ar:["سياسة الخصوصية · اتحاد الطلاب المصريين في تركيا","الرئيسية"],en:["Privacy policy · Egyptian Students’ Union in Türkiye","Home"],tr:["Gizlilik politikası · Mısırlı Öğrenciler Birliği – Türkiye","Ana sayfa"]}[e];a.title=n[0],a.getElementById("back").textContent=n[1]})();
